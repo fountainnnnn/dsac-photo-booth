@@ -24,6 +24,15 @@
   font-display: block;
 }
 
+/* SPOH27 style guide: Poppins for digital text (OFL, @fontsource/poppins). */
+@font-face {
+  font-family: 'Poppins';
+  src: url('/fonts/Poppins-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: block;
+}
+
 
 /*
  * DSAC Photo Booth — glow-card design system.

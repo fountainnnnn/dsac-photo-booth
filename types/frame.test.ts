@@ -125,4 +125,22 @@ describe('drawDateStamp', () => {
     expect(drawn[0].text).toBe(TODAY);
     expect(drawn[0].text).toMatch(/^\d{1,2} [A-Z][a-z]{2} \d{4}$/);
   });
+
+  it('writes only "Date: <today>" into the SPOH27 plaque, ignoring the event name', () => {
+    const drawn = draw('spoh27');
+    expect(drawn.map((d) => d.text)).toEqual([`Date: ${TODAY}`]);
+    const stamp = frame('spoh27').dateStamp!;
+    expect(drawn[0].align).toBe('center');
+    expect(drawn[0].x).toBeCloseTo(stamp.xFrac * FRAME_W, 0);
+    expect(drawn[0].y).toBeCloseTo(stamp.yFrac * FRAME_H, 0);
+    expect(drawn[0].font).toMatch(/^600 \d+px 'Poppins'/);
+  });
+
+  it('prints nothing when the caption is turned off', () => {
+    for (const id of ['spoh27', 'doodle']) {
+      const { ctx, drawn } = recorder();
+      drawDateStamp(ctx, frame(id), FRAME_W, FRAME_H, { ...EVENT, printCaption: false });
+      expect(drawn).toEqual([]);
+    }
+  });
 });
