@@ -62,6 +62,8 @@ export interface CaptureSettings {
   eventName: string;
   /** `YYYY-MM-DD` printed on the photo. Empty means whatever day it is. */
   eventDate: string;
+  /** Print the event name and date on photos. Off leaves the frame as drawn. */
+  printCaption: boolean;
   /**
    * Two framings from one camera: the whole scene, or the region set below.
    * Kept as a flag rather than "crop === FULL_FRAME" so an operator can switch
@@ -151,18 +153,20 @@ export interface CaptureSettings {
 
 export const DEFAULT_CAPTURE_SETTINGS: CaptureSettings = {
   timerSecs: 3,
-  // The doodle frame is the only one Open House ships.
-  selectedFrameId: 'doodle',
+  // SPOH27 is Open House's launch frame; the doodle frame is the other built-in.
+  selectedFrameId: 'spoh27',
   filters: DEFAULT_FILTERS,
   lookRamp: DEFAULT_RAMP,
   cameraDeviceId: '',
   eventName: DEFAULT_EVENT_DETAILS.eventName,
   eventDate: DEFAULT_EVENT_DETAILS.eventDate,
+  printCaption: true,
   cropEnabled: false,
   crop: FULL_FRAME,
   rotationDeg: 0,
   photoMinutes: 10,
-  bgRemoval: 'off',
+  // On at launch, so guests start in front of the SP campus.
+  bgRemoval: 'segment',
   chromaKey: DEFAULT_CHROMA_KEY,
   edgeCleanup: false,
   cleanPlateAt: '',

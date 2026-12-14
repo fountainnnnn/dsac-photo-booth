@@ -76,7 +76,20 @@ export function EventSettingsCard({ settings, push, saved, loading }: CaptureSet
         Applies to the booth immediately. Guests never see these controls.
       </p>
 
-      <div className="mt-5 flex flex-col gap-4">
+      <label className="mt-5 flex items-start gap-3">
+        <input type="checkbox" checked={settings.printCaption !== false}
+          onChange={e => push({ ...settings, printCaption: e.target.checked })}
+          className="mt-0.5 h-4 w-4 accent-[var(--accent)]" />
+        <span>
+          <span className="block text-[0.8rem] font-semibold text-[var(--ink)]">Print the event name and date on photos</span>
+          <span className="mt-1 block text-[0.72rem] leading-[1.6] text-[var(--ink-3)]">
+            Off leaves the frame exactly as drawn. Each frame prints what it has
+            room for: SPOH27 prints just the date.
+          </span>
+        </span>
+      </label>
+
+      <div className={`mt-5 flex flex-col gap-4 ${settings.printCaption === false ? 'opacity-50' : ''}`}>
         <label className="text-[0.78rem] font-semibold text-[var(--ink-2)]">
           Event name
           <input

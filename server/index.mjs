@@ -617,12 +617,14 @@ app.post('/api/gallery/open-folder', booth, (_req, res) => {
 const DEFAULT_CAPTURE_SETTINGS = {
   timerSecs: 3,
   // The doodle frame is the only one Open House ships.
-  selectedFrameId: 'doodle',
+  selectedFrameId: 'spoh27',
   filters: { brightness: 100, contrast: 100, saturation: 100, hue: 0 },
   eventName: 'Open House',
   // Empty means whatever day the photo is taken. Set it only when the
   // booth runs on a different day from the event it is stamping.
   eventDate: '',
+  // Print the event name and date on photos. Off leaves the frame as drawn.
+  printCaption: true,
   // Empty means the browser's default camera. A booth with an external webcam
   // should point this at it — see the Camera card in Settings.
   cameraDeviceId: '',
@@ -635,8 +637,9 @@ const DEFAULT_CAPTURE_SETTINGS = {
   photoMinutes: DEFAULT_PHOTO_MINUTES,
   // How the room behind the guests is taken away: 'off', 'key' (a green
   // screen, keyed by colour) or 'segment' (no screen; a model finds the
-  // people). Off is the booth as it always was.
-  bgRemoval: 'off',
+  // people). Open House launches on 'segment', so guests start in front of
+  // the SP campus background.
+  bgRemoval: 'segment',
   chromaKey: { colour: '#00b140', tolerance: 0.35, softness: 0.25, spill: 0.7 },
   // Re-cut the people with a matting model at the shutter, for cleaner edges
   // than the live segmenter gives. Segmentation only.

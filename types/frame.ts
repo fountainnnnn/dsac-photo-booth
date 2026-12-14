@@ -33,6 +33,9 @@ export interface DateStamp {
   colour: string;
   /** Leading words, e.g. "on ". Dropped where space is tight. */
   prefix: string;
+  /** CSS font family (and weight) for this stamp; the shared stamp face if unset. */
+  fontFamily?: string;
+  fontWeight?: number;
   /**
    * Hard width budget as a fraction of frame width. The doodle artboard has
    * only ~231px of clear space between the caption and the magnifier doodle,
@@ -112,11 +115,18 @@ export interface EventDetails {
    * Setting it is now deliberate rather than accidental.
    */
   eventDate: string;
+  /**
+   * Whether the booth prints the event name and date on photos at all. Off
+   * leaves the frame exactly as drawn. Missing counts as on, so settings saved
+   * before this switch existed keep printing.
+   */
+  printCaption?: boolean;
 }
 
 export const DEFAULT_EVENT_DETAILS: EventDetails = {
   eventName: 'Transformation Made Possible',
   eventDate: '',
+  printCaption: true,
 };
 
 /**
@@ -198,12 +208,44 @@ export const STAMP_FONT_STACK = "'Roboto','Segoe UI',system-ui,sans-serif";
  */
 export const EVENT_NAME_FONT_STACK = STAMP_FONT_STACK;
 
+/** Poppins, the SPOH27 style guide's face for digital use (see globals.css). */
+export const SPOH_FONT_STACK = "'Poppins','Roboto','Segoe UI',system-ui,sans-serif";
+
+/** The CSS font for a date stamp at `px`. */
+export function stampFont(stamp: DateStamp, px: number): string {
+  return `${stamp.fontWeight ?? 400} ${px}px ${stamp.fontFamily ?? STAMP_FONT_STACK}`;
+}
+
 export const NAME_WEIGHT = 'bold';
 
 /** Ships with the app. Geometry is measured off the artboard, so it lives here
- *  rather than in the database an operator can edit. Open House ships only the
- *  doodle frame; operators can still upload others on the Frames tab. */
+ *  rather than in the database an operator can edit. Open House ships the
+ *  SPOH27 frame (the default) and the doodle frame; operators can still upload
+ *  others on the Frames tab. */
 const BUILT_IN_SOURCE: FrameConfig[] = [
+  {
+    id: 'spoh27',
+    label: 'SPOH27',
+    src: '/frames/frame-spoh27.png',
+    // Composed at 209,165 sized 1504x846: exactly 16:9, with pixel-stepped
+    // corners the photo's corners sit under.
+    window: { x: 0.10880, y: 0.13739, w: 0.78292, h: 0.70441 },
+    // No event name on this frame: just the date, written into the white
+    // plaque bottom-left as "Date: 7 Jan 2027", in Poppins (the SPOH27 style
+    // guide's digital face). The plaque spans 50-420 x 1092-1160 on the
+    // artboard; the text is centred in it.
+    dateStamp: {
+      fontFamily: SPOH_FONT_STACK,
+      fontWeight: 600,
+      xFrac: 0.12233,
+      yFrac: 0.94754,
+      align: 'center',
+      sizeFrac: 0.03,
+      colour: '#000000',
+      prefix: 'Date: ',
+      maxWidthFrac: 0.182,
+    },
+  },
   {
     id: 'doodle',
     label: 'Doodle',
@@ -277,7 +319,7 @@ export function stampFontPx(
   if (typeof measure?.measureText !== 'function') return size;
 
   measure.save();
-  measure.font = `${size}px ${STAMP_FONT_STACK}`;
+  measure.font = stampFont(stamp, size);
   const width = measure.measureText(stampText(frame, date)).width;
   measure.restore();
 
@@ -298,6 +340,9 @@ export function drawDateStamp(
   h: number,
   event?: Partial<EventDetails> | null,
 ) {
+  // The operator turned the caption off: the frame prints nothing extra.
+  if (event?.printCaption === false) return;
+
   // The operator's date if they set one, today if they did not.
   const date = stampDate(event?.eventDate);
 
@@ -361,7 +406,7 @@ export function drawDateStamp(
   if (!stamp) return;
 
   ctx.save();
-  ctx.font = `${stampFontPx(ctx, frame, w, h, date)}px ${STAMP_FONT_STACK}`;
+  ctx.font = stampFont(stamp, stampFontPx(ctx, frame, w, h, date));
   ctx.fillStyle = stamp.colour;
   ctx.textAlign = stamp.align === 'center' ? 'center' : 'left';
   ctx.textBaseline = 'alphabetic';

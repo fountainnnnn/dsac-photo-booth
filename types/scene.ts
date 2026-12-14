@@ -53,8 +53,10 @@ export interface BackgroundOption {
  * Studio stays first: it is the one every guest starts on.
  */
 export const BACKGROUNDS: BackgroundOption[] = [
+  // The SP campus is the launch default, so it is offered as a tile too: a
+  // guest who picks another can come back to it.
+  { id: 'sp',      label: 'SP campus', src: '/backgrounds/sp-campus.jpg' },
   { id: 'studio',  label: 'Studio',  src: '/backgrounds/studio.svg' },
-  { id: 'sp',      label: 'SP campus', src: '/backgrounds/sp-campus.jpg', hidden: true },
   { id: 'sunset',  label: 'Sunset',  src: '/backgrounds/sunset.svg' },
   { id: 'space',   label: 'Space',   src: '/backgrounds/space.svg' },
   { id: 'neon',    label: 'Neon',    src: '/backgrounds/neon.svg' },
@@ -124,6 +126,13 @@ const HAT_LIFT = 0.35;
  * transparent image, upright, facing the camera.
  */
 export const AVATARS: AvatarOption[] = [
+  {
+    // SPOH27 voxel cap, the default. Unlike the crown and party hat it is worn
+    // rather than perched, so its brim (the pivot: the bottom of the brim's
+    // centre) goes just below the forehead point, near the hairline.
+    id: 'spoh-cap', label: 'SP cap', src: '/avatars/spoh-cap.png', slot: 'head',
+    anchor: 'forehead', width: 2.4, lift: -0.1, pivot: { x: 0.5, y: 0.87 },
+  },
   {
     id: 'shades', label: 'Shades', src: '/avatars/shades.svg', slot: 'eyes',
     anchor: 'eyes', width: 1.75, lift: 0, pivot: { x: 0.5, y: 0.42 },
@@ -253,8 +262,9 @@ export interface SceneChoice {
 }
 
 export const DEFAULT_SCENE_CHOICE: SceneChoice = {
-  backgroundId: BACKGROUNDS[0].id,
-  avatarIds: [],
+  backgroundId: 'sp',
+  // Guests start in the SPOH27 cap; they can take it off.
+  avatarIds: ['spoh-cap'],
   typed: null,
   typedAvatars: [],
 };

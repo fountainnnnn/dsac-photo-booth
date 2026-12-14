@@ -916,6 +916,7 @@ function LiveDateStamp({ frame, event }: { frame: FrameConfig; event: EventDetai
   const slot = frame.captionSlot;
   const [shrink, setShrink] = useState(1);
   const date = stampDate(event.eventDate);
+  const off = event.printCaption === false;
 
   useEffect(() => {
     if (!stamp?.maxWidthFrac) { setShrink(1); return; }
@@ -925,6 +926,9 @@ function LiveDateStamp({ frame, event }: { frame: FrameConfig; event: EventDetai
     const fitted = stampFontPx(ctx, frame, FRAME_W_PX, FRAME_H_PX, date);
     setShrink(full > 0 ? fitted / full : 1);
   }, [frame, stamp, date]);
+
+  // Turned off in Settings: the preview shows no caption, like the photo.
+  if (off) return null;
 
   // Built-ins use a centred two-line caption; uploaded frames can still use
   // the compact inline layout.
@@ -1006,7 +1010,8 @@ function LiveDateStamp({ frame, event }: { frame: FrameConfig; event: EventDetai
         left: `${stamp.xFrac * 100}%`,
         top: `${stamp.yFrac * 100}%`,
         transform: `translate(${stamp.align === 'center' ? '-50%' : '0'}, -100%)`,
-        fontFamily: STAMP_FONT_STACK,
+        fontFamily: stamp.fontFamily ?? STAMP_FONT_STACK,
+        fontWeight: stamp.fontWeight ?? 400,
         fontSize: `${stamp.sizeFrac * shrink * 100}cqh`,
         color: stamp.colour,
         lineHeight: 1,
