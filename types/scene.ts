@@ -131,7 +131,7 @@ export const AVATARS: AvatarOption[] = [
     // rather than perched, so its brim (the pivot: the bottom of the brim's
     // centre) goes just below the forehead point, near the hairline.
     id: 'spoh-cap', label: 'SP cap', src: '/avatars/spoh-cap.png', slot: 'head',
-    anchor: 'forehead', width: 2.4, lift: -0.1, pivot: { x: 0.5, y: 0.87 },
+    anchor: 'forehead', width: 2.1, lift: -0.1, pivot: { x: 0.5, y: 0.852 },
   },
   {
     id: 'shades', label: 'Shades', src: '/avatars/shades.svg', slot: 'eyes',
