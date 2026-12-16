@@ -126,9 +126,9 @@ describe('drawDateStamp', () => {
     expect(drawn[0].text).toMatch(/^\d{1,2} [A-Z][a-z]{2} \d{4}$/);
   });
 
-  it('writes only "Date: <today>" into the SPOH27 plaque, ignoring the event name', () => {
+  it('writes only the date into the SPOH27 calendar tag, ignoring the event name', () => {
     const drawn = draw('spoh27');
-    expect(drawn.map((d) => d.text)).toEqual([`Date: ${TODAY}`]);
+    expect(drawn.map((d) => d.text)).toEqual([TODAY]);
     const stamp = frame('spoh27').dateStamp!;
     expect(drawn[0].align).toBe('center');
     expect(drawn[0].x).toBeCloseTo(stamp.xFrac * FRAME_W, 0);
