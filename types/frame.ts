@@ -230,20 +230,20 @@ const BUILT_IN_SOURCE: FrameConfig[] = [
     // Composed at 209,165 sized 1504x846: exactly 16:9, with pixel-stepped
     // corners the photo's corners sit under.
     window: { x: 0.10880, y: 0.13739, w: 0.78292, h: 0.70441 },
-    // No event name on this frame: just the date, written into the white
-    // plaque bottom-left as "Date: 7 Jan 2027", in Poppins (the SPOH27 style
-    // guide's digital face). The plaque spans 50-420 x 1092-1160 on the
-    // artboard; the text is centred in it.
+    // No event name on this frame: just the date, written into the
+    // calendar tag bottom-left as "7 Jan 2027", in Poppins (the SPOH27 style
+    // guide's digital face). The tag's white half spans 100-368 x 1092-1160 on
+    // the artboard; the text is centred in it.
     dateStamp: {
       fontFamily: SPOH_FONT_STACK,
       fontWeight: 600,
-      xFrac: 0.12233,
+      xFrac: 0.12181,
       yFrac: 0.94754,
       align: 'center',
       sizeFrac: 0.03,
       colour: '#000000',
-      prefix: 'Date: ',
-      maxWidthFrac: 0.182,
+      prefix: '',
+      maxWidthFrac: 0.126,
     },
   },
   {
